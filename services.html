@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Kepic International</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── SERVICE DETAIL ── */
+.service-detail{padding:100px 60px;border-bottom:1px solid rgba(0,125,101,0.08);}
+.service-detail:nth-child(odd){background:var(--cream);}
+.service-detail:nth-child(even){background:var(--surface);}
+.service-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.service-detail:nth-child(even) .service-inner{direction:rtl;}
+.service-detail:nth-child(even) .service-inner>*{direction:ltr;}
+.service-content .s-title{font-size:38px;margin-bottom:18px;}
+.service-content p{font-size:14px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:14px;}
+.sf-list{margin:24px 0;display:flex;flex-direction:column;gap:12px;}
+.sf-item{display:flex;align-items:flex-start;gap:12px;font-size:13px;font-weight:300;color:var(--muted);line-height:1.6;}
+.sf-check{width:20px;height:20px;border-radius:50%;background:rgba(0,125,101,0.1);border:1px solid rgba(0,125,101,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:10px;color:var(--emerald);}
+/* ============================================================
+   SERVICE IMAGE PLACEHOLDER — replace with real photo:
+   <img src="service-business.jpg" style="width:100%;height:400px;object-fit:cover;border-radius:16px;">
+   Recommended: 1000x800px, landscape, relevant to the service
+   ============================================================ -->
+.svc-img-ph{width:100%;max-width:480px;height:260px;background:var(--surface);border:1px solid rgba(0,125,101,0.1);border-radius:40px;overflow:hidden;position:relative;}
+.svc-img-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+@media(max-width:768px){.svc-img-ph{max-width:100%;height:280px;}}
+
+/* ── GALLERY CAROUSEL ── */
+.carousel-section{background:var(--surface);padding:80px 60px;}
+
+/* ── PACKAGES ── */
+.packages-section{background:var(--cream);padding:100px 60px;}
+.packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.pkg-card{background:var(--surface);padding:40px 32px;border-radius:20px;border:1px solid rgba(0,125,101,0.08);position:relative;transition:transform 0.35s,box-shadow 0.35s;}
+.pkg-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,0.08);}
+.pkg-card.featured{background:var(--emerald-deep);border-color:var(--emerald);}
+.pkg-card.featured *{color:#fff !important;}
+.pkg-badge{display:inline-block;background:var(--deep-gold);color:var(--cream) !important;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:16px;}
+.pkg-name{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--emerald);margin-bottom:10px;}
+.pkg-title{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:14px;color:var(--emerald-deep);}
+.pkg-desc{font-size:13px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:24px;}
+.pkg-list{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.pkg-item{font-size:12px;font-weight:300;color:var(--muted);display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
+.pkg-item::before{content:'✓';color:var(--emerald);font-size:11px;flex-shrink:0;margin-top:1px;}
+.pkg-cta{display:block;text-align:center;padding:13px;font-size:12px;letter-spacing:1px;text-transform:uppercase;border-radius:10px;transition:all 0.3s;text-decoration:none;}
+.pkg-cta-outline{border:1px solid rgba(0,125,101,0.25);color:var(--muted);}
+.pkg-cta-outline:hover{border-color:var(--emerald);color:var(--emerald);}
+.pkg-cta-gold{background:var(--deep-gold);color:var(--cream) !important;}
+.pkg-cta-gold:hover{filter:brightness(1.1);}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .service-detail{padding:64px 24px;}
+  .service-inner{grid-template-columns:1fr;gap:36px;}
+  .service-detail:nth-child(even) .service-inner{direction:ltr;}
+  .packages-grid{grid-template-columns:1fr;}
+  .carousel-section{padding:64px 24px;}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<a class="wa-float" href="https://wa.me/491726339225" target="_blank" rel="noopener">
+  <span class="wa-tooltip">Chat with us</span>
+  <div class="wa-bubble"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+</a>
+
+<nav id="navbar" class="scrolled">
+  <a href="index.html" class="logo-nav">
+    <img src="images/logo.webp" alt="Kepic International logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="relocate.html">Relocate</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Free Consultation</a>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<nav class="nav-mobile-drawer" id="mobile-drawer">
+  <li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="relocate.html">Relocate to Germany</a></li><li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li>
+  <a href="contact.html" class="nav-cta-mobile">Book Free Consultation</a>
+</nav>
+
+<div class="page-hero">
+  <canvas id="hero-canvas"></canvas>
+  <svg class="globe-wrap" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="180" stroke="#b6851b" stroke-width="0.5"/>
+    <ellipse cx="200" cy="200" rx="90" ry="180" stroke="#b6851b" stroke-width="0.5"/>
+    <ellipse cx="200" cy="200" rx="140" ry="180" stroke="#b6851b" stroke-width="0.3"/>
+    <ellipse cx="200" cy="200" rx="180" ry="60" stroke="#b6851b" stroke-width="0.5"/>
+    <ellipse cx="200" cy="200" rx="180" ry="100" stroke="#b6851b" stroke-width="0.3"/>
+    <ellipse cx="200" cy="200" rx="180" ry="130" stroke="#b6851b" stroke-width="0.3"/>
+    <line x1="20" y1="200" x2="380" y2="200" stroke="#b6851b" stroke-width="0.5"/>
+    <line x1="200" y1="20" x2="200" y2="380" stroke="#b6851b" stroke-width="0.5"/>
+  </svg>
+  <div class="page-hero-eyebrow">What we do</div>
+  <h1>Services built to<br><em>move continents</em></h1>
+  <p>Four comprehensive service pillars designed to make Africa–Europe business relationships work — from first contact to long-term partnership.</p>
+  <div class="page-hero-deco">Services</div>
+</div>
+
+<!-- SERVICE 01 -->
+<div id="representation" class="service-detail">
+  <div class="service-inner">
+    <div class="service-content reveal">
+      <div class="s-tag">Service 01</div>
+      <div class="s-title">Africa–Europe Business Representation</div>
+      <p>We act as your professional representative on the ground — carrying your brand with expertise and cultural intelligence whether you're entering Europe or Africa.</p>
+      <div class="sf-list">
+        <div class="sf-item"><div class="sf-check">✓</div>Due diligence & partner vetting</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Strategic business representation in Germany & Africa</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Intercultural negotiation facilitation</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Contract review & stakeholder alignment</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Intercultural workshops & competence training</div>
+      </div>
+      <a href="contact.html" class="btn-gold">Enquire now</a>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="svc-img-ph">
+        <img src="images/image 4.jpeg" alt="Business representation">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE 02 -->
+<div id="delegation" class="service-detail">
+  <div class="service-inner">
+    <div class="service-content reveal">
+      <div class="s-tag">Service 02</div>
+      <div class="s-title">Europe Business Delegation Trips</div>
+      <p>We design, organise, and accompany tailored business delegation trips for African executives and institutions to Germany and across Europe.</p>
+      <div class="sf-list">
+        <div class="sf-item"><div class="sf-check">✓</div>Full trip planning & logistics coordination</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Company visits and factory tours in Germany</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Pre-trip intercultural competence workshop</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Live accompaniment & interpretation</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Post-trip follow-up & partnership nurturing</div>
+      </div>
+      <a href="contact.html" class="btn-gold">Plan your trip</a>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="svc-img-ph">
+        <img src="images/delegation trips.jpg" alt="Delegation trips">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE 03 -->
+<div id="labour" class="service-detail">
+  <div class="service-inner">
+    <div class="service-content reveal">
+      <div class="s-tag">Service 03</div>
+      <div class="s-title">Labour Market & Job Placement</div>
+      <p>Germany needs skilled workers. Africa has them. We bring the two together — professionally, transparently, and with full support for employer and candidate alike.</p>
+      <div class="sf-list">
+        <div class="sf-item"><div class="sf-check">✓</div>Skilled worker candidate sourcing & vetting</div>
+        <div class="sf-item"><div class="sf-check">✓</div>German labour market orientation & coaching</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Qualification recognition support</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Visa & immigration guidance</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Employer–candidate matching & onboarding</div>
+      </div>
+      <a href="relocate.html" class="btn-gold">See relocation process</a>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="svc-img-ph">
+        <img src="images/labour placement.jpg" alt="Labour placement">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE 04 -->
+<div id="diaspora" class="service-detail">
+  <div class="service-inner">
+    <div class="service-content reveal">
+      <div class="s-tag">Service 04</div>
+      <div class="s-title">Diaspora Family Investment</div>
+      <p>We help diaspora members channel their financial and intellectual capital into impactful, well-structured investments in Africa — while supporting new migrants integrating into Germany.</p>
+      <div class="sf-list">
+        <div class="sf-item"><div class="sf-check">✓</div>Diaspora investment opportunity matching</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Home-country project partnerships</div>
+        <div class="sf-item"><div class="sf-check">✓</div>New migrant community integration support</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Cross-border investment structuring guidance</div>
+        <div class="sf-item"><div class="sf-check">✓</div>Diaspora–local business partnership facilitation</div>
+      </div>
+      <a href="contact.html" class="btn-gold">Join the network</a>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="svc-img-ph">
+        <img src="images/diaspora investemnt.jpg" alt="Diaspora investment">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY CAROUSEL -->
+<section class="carousel-section">
+  <div class="s-tag reveal">In action</div>
+  <div class="s-title reveal">Our services at work</div>
+  <p class="s-sub reveal" style="margin-bottom:36px;">Real moments from our delegation trips, workshops, and placement successes.</p>
+  <!-- ============================================================
+       SERVICES CAROUSEL — add your own photos inside carousel-slide divs.
+       Replace .carousel-placeholder with <img src="your-photo.jpg">
+       ============================================================ -->
+  <div class="carousel-wrap reveal">
+    <div class="carousel-inner">
+      <div class="carousel-slide"><div class="carousel-placeholder"><div class="cp-icon">📸</div><div class="cp-text">Services Gallery — Slide 1</div><div class="cp-hint">Business meeting or workshop photo</div></div><div class="slide-caption">Intercultural Workshop — Neunkirchen, Germany</div></div>
+      <div class="carousel-slide"><div class="carousel-placeholder"><div class="cp-icon">📸</div><div class="cp-text">Services Gallery — Slide 2</div><div class="cp-hint">Delegation trip or factory visit</div></div><div class="slide-caption">Factory Delegation Visit — Baden-Württemberg</div></div>
+      <div class="carousel-slide"><div class="carousel-placeholder"><div class="cp-icon">📸</div><div class="cp-text">Services Gallery — Slide 3</div><div class="cp-hint">Job placement success or welcome event</div></div><div class="slide-caption">Skilled Worker Welcome — Hamburg Hospital</div></div>
+    </div>
+    <button class="carousel-btn prev">&#8592;</button>
+    <button class="carousel-btn next">&#8594;</button>
+    <div class="carousel-dots"><div class="carousel-dot active"></div><div class="carousel-dot"></div><div class="carousel-dot"></div></div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages-section">
+  <div class="s-tag reveal">How to engage us</div>
+  <div class="s-title reveal">Choose how we<br>work together</div>
+  <div class="packages-grid">
+    <div class="pkg-card reveal">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-title">Consultation Package</div>
+      <p class="pkg-desc">For first-time clients exploring Africa–Europe opportunities with professional guidance.</p>
+      <div class="pkg-list"><div class="pkg-item">Free initial consultation session</div><div class="pkg-item">Market overview briefing</div><div class="pkg-item">Opportunity mapping report</div><div class="pkg-item">Email follow-up support</div></div>
+      <a href="contact.html" class="pkg-cta pkg-cta-outline">Get started →</a>
+    </div>
+    <div class="pkg-card featured reveal reveal-delay-1">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Professional</div>
+      <div class="pkg-title">Full Service Package</div>
+      <p class="pkg-desc">End-to-end support for businesses and individuals pursuing serious Africa–Europe goals.</p>
+      <div class="pkg-list"><div class="pkg-item">Everything in Consultation</div><div class="pkg-item">Strategic representation & negotiations</div><div class="pkg-item">MOU / NDA drafting support</div><div class="pkg-item">Partner vetting & due diligence</div><div class="pkg-item">Intercultural competence workshop</div><div class="pkg-item">3-month partnership support</div></div>
+      <a href="contact.html" class="pkg-cta pkg-cta-gold">Book consultation →</a>
+    </div>
+    <div class="pkg-card reveal reveal-delay-2">
+      <div class="pkg-name">Enterprise</div>
+      <div class="pkg-title">Custom Partnership</div>
+      <p class="pkg-desc">Tailored long-term engagement for governments, large institutions, and enterprises.</p>
+      <div class="pkg-list"><div class="pkg-item">Everything in Professional</div><div class="pkg-item">Dedicated account manager</div><div class="pkg-item">Labour market programme access</div><div class="pkg-item">Delegation trip organisation</div><div class="pkg-item">Diaspora investment matchmaking</div><div class="pkg-item">Ongoing retainer support</div></div>
+      <a href="contact.html" class="pkg-cta pkg-cta-outline">Contact us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-line"></div>
+  <div class="s-tag" style="justify-content:center;"><span style="margin:0;">Ready?</span></div>
+  <div class="s-title reveal">Let's start<br><em style="color:var(--emerald);font-style:italic;">building together</em></div>
+  <p class="cta-big-sub reveal">Book a free consultation — no commitment required. Just a conversation.</p>
+  <div class="cta-btns reveal"><a href="contact.html" class="btn-gold">Book Free Consultation</a><a href="relocate.html" class="btn-outline">Relocate to Germany</a></div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><a href="index.html" class="footer-logo">Kepic <span>International</span></a><p class="footer-desc">Your one-stop Africa–Europe business center. We bridge continents with expertise, integrity, and heart.</p><div class="footer-contact"><p>📍 Am Waldrand 7, 74867 Neunkirchen, Germany</p><p>📞 +49 6262 9264423</p><p>✉️ info@kepic.de</p></div></div>
+    <div class="footer-col"><h5>Services</h5><a href="#representation">Business Representation</a><a href="#delegation">Delegation Trips</a><a href="#labour">Labour Placement</a><a href="#diaspora">Diaspora Investment</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="about.html">About Us</a><a href="events.html">Events</a><a href="about.html#partners">Partners</a><a href="impressum.html">Impressum</a></div>
+    <div class="footer-col"><h5>Get Started</h5><a href="relocate.html">Relocate to Germany</a><a href="contact.html">Free Consultation</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Kepic Commercial Germany. All rights reserved.</p><p>Germany · Africa · Europe</p></div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>

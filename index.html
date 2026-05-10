@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kepic International — Africa–Europe Business Bridge">
+<title>Kepic International — Africa–Europe Business Bridge</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --emerald-deep:#0f2922;
+  --emerald:#1a3d35;
+  --bright-accent:#2d5a47;
+  --deep-gold:#b6851b;
+  --cream:#0f2922;
+  --surface:#1a3d35;
+  --surface-light:#2d5a47;
+  --text:#ffffff;
+  --muted:#a8b5a0;
+  --muted-light:rgba(168,181,160,0.7);
+}
+html{scroll-behavior:smooth;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+body{background:var(--cream);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:hidden;cursor:auto;}
+
+/* CUSTOM CURSOR */
+#cursor,#cursor-ring{display:none !important;}
+#cursor{position:fixed;width:12px;height:12px;background:var(--deep-gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s;mix-blend-mode:difference;}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--deep-gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform 0.15s ease-out,width 0.3s,height 0.3s,opacity 0.3s;opacity:0.6;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,backdrop-filter 0.4s,box-shadow 0.4s;}
+nav.scrolled{background:rgba(250,247,240,0.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,125,101,0.12);box-shadow:0 20px 60px rgba(0,0,0,0.05);}
+.logo-nav{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:0.5px;color:var(--emerald-deep);display:inline-flex;align-items:center;}
+.logo-nav img{max-height:56px;width:auto;display:block;}
+.logo-nav span{color:var(--deep-gold);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-size:13px;font-weight:300;color:var(--muted);text-decoration:none;letter-spacing:0.5px;transition:color 0.3s;}
+.nav-links a:hover{color:var(--deep-gold);}
+.nav-cta{background:var(--deep-gold);border:1px solid var(--deep-gold);color:var(--cream);font-family:'Poppins',sans-serif;font-size:12px;letter-spacing:1px;padding:10px 24px;cursor:pointer;transition:all 0.3s;text-transform:uppercase;}
+.nav-cta:hover{background:var(--emerald-deep);border-color:var(--emerald-deep);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:100px 60px 60px;background:linear-gradient(to bottom, rgba(0,125,101,0.08), var(--cream));}
+
+/* PARTICLE CANVAS */
+#hero-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* GLOBE SVG */
+.globe-wrap{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:600px;height:600px;opacity:0.34;z-index:1;animation:globeSpin 40s linear infinite;filter:drop-shadow(0 0 22px rgba(182,133,27,0.18));}
+.globe-wrap circle,.globe-wrap ellipse,.globe-wrap line{stroke:rgba(182,133,27,0.95);}
+@keyframes globeSpin{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
+
+/* HERO CAROUSEL */
+.hero-carousel{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:hidden;}
+.hero-carousel::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom, rgba(250,247,240,0.4), rgba(250,247,240,0.6), rgba(250,247,240,0.8));z-index:1;}
+.carousel-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(0.6) blur(0.5px);opacity:0;transition:opacity 1.5s ease-in-out;z-index:0;}
+.carousel-img.active{opacity:1;}
+.hero-carousel, .hero-content, [data-parallax-speed]{will-change:transform;transition:transform 0.35s ease-out;}
+.hero-carousel{transform:translateZ(0);}
+.impact-card, .svc-card, .aud-card, .step-card{will-change:transform,box-shadow;transition:transform 0.35s ease,box-shadow 0.35s ease;}
+.impact-card:hover, .svc-card:hover, .aud-card:hover, .step-card:hover{transform:translateY(-10px) scale(1.01);box-shadow:0 30px 80px rgba(0,0,0,0.08);}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:820px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#000;margin-bottom:32px;opacity:0;animation:fadeUp 0.8s 0.3s forwards;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:1px;background:#000;opacity:0.5;}
+.hero-h1{font-family:'Playfair Display',serif;font-size:72px;font-weight:700;line-height:1.05;letter-spacing:-1px;margin-bottom:28px;opacity:0;animation:fadeUp 0.9s 0.5s forwards;color:var(--emerald-deep);}
+.hero-h1 em{font-style:italic;color:var(--emerald);}
+.hero-sub{font-size:16px;font-weight:300;color:#000;line-height:1.8;max-width:560px;margin:0 auto 48px;opacity:0;animation:fadeUp 0.9s 0.7s forwards;}
+.hero-btns{display:flex;gap:16px;justify-content:center;opacity:0;animation:fadeUp 0.9s 0.9s forwards;}
+.btn-gold{background:var(--deep-gold);color:var(--cream);font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.5px;padding:16px 36px;border:none;border-radius:12px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;}
+.btn-gold::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background 0.3s;}
+.btn-gold:hover::after{background:rgba(255,255,255,0.16);}
+.btn-outline{background:transparent;color:#ffffff;font-family:'Poppins',sans-serif;font-size:13px;font-weight:300;letter-spacing:0.5px;padding:16px 36px;border:1px solid #ffffff;border-radius:12px;cursor:pointer;transition:all 0.3s;}
+.btn-outline:hover{border-color:#ffffff;color:#ffffff;}
+.btn-green{background:var(--emerald);color:var(--cream);font-family:'Poppins',sans-serif;font-size:13px;font-weight:300;letter-spacing:0.5px;padding:16px 36px;border:none;border-radius:12px;cursor:pointer;transition:all 0.3s;}
+.btn-green:hover{background:var(--emerald-deep);}
+
+/* SCROLL INDICATOR */
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s 1.3s forwards;}
+.scroll-hint span{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--emerald),transparent);animation:scrollPulse 2s infinite;}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.1)}}
+
+/* IMPACT SECTION */
+.impact-section{background:var(--bright-accent);padding:100px 60px;}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:24px;max-width:1180px;margin:0 auto 40px;}
+.impact-card{background:var(--emerald-deep);padding:32px 32px 36px;border-radius:24px;border:1px solid rgba(0,125,101,0.08);box-shadow:0 30px 60px rgba(0,0,0,0.06);}
+.impact-card.highlight{background:var(--emerald-deep);border-color:rgba(0,125,101,0.16);}
+.impact-card .s-tag{margin-bottom:18px;color:#fff;}
+.impact-card h3{font-family:'Playfair Display',serif;font-size:28px;line-height:1.15;margin-bottom:16px;color:#fff;}
+.impact-card p{font-size:15px;font-weight:300;color:#fff;line-height:1.85;}
+.partners-bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 30px;background:var(--cream);border:1px solid rgba(0,125,101,0.12);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,0.05);}
+.partners-bar span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--emerald-deep);}
+.partner-logos{display:flex;flex-wrap:wrap;gap:16px;justify-content:flex-end;align-items:center;}
+.partner-logos img{max-height:38px;width:auto;display:block;filter:grayscale(0);}
+.partner-logos span{font-size:13px;font-weight:500;color:var(--muted);padding:10px 16px;border-radius:999px;background:rgba(0,125,101,0.06);}
+
+/* STATS BAND */
+.stats-band{background:var(--surface);border-top:1px solid rgba(0,125,101,0.18);border-bottom:1px solid rgba(0,125,101,0.18);padding:48px 60px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.stat-item{text-align:center;padding:0 20px;position:relative;}
+.stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:10%;height:80%;width:1px;background:rgba(182,133,27,0.15);}
+.stat-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--emerald-deep);display:block;line-height:1;}
+.stat-label{font-size:12px;font-weight:300;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:8px;display:block;}
+
+/* SECTION BASE */
+section{padding:100px 60px;}
+.s-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--emerald);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.s-tag::before{content:'';width:24px;height:1px;background:var(--emerald);}
+.s-title{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;line-height:1.1;margin-bottom:20px;}
+.s-sub{font-size:15px;font-weight:300;color:var(--muted);line-height:1.8;max-width:480px;}
+
+/* SERVICES — HORIZONTAL SCROLL REVEAL */
+.services-section{background:var(--cream);}
+.services-header{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px;}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,125,101,0.08);}
+.svc-card{background:var(--surface);padding:36px 28px;position:relative;overflow:hidden;transition:background 0.4s,transform 0.4s;cursor:pointer;border:1px solid rgba(0,125,101,0.08);}
+.svc-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--deep-gold);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.svc-card:hover{background:var(--cream);transform:translateY(-4px);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:#ffffff;line-height:1;margin-bottom:20px;transition:color 0.4s;}
+.svc-card:hover .svc-num{color:#ffffff;}
+.svc-card h3{font-size:16px;font-weight:500;margin-bottom:12px;line-height:1.3;color:#ffffff;}
+.svc-card p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.7;}
+.svc-arrow{display:inline-block;margin-top:20px;font-size:20px;color:var(--deep-gold);opacity:0;transform:translateX(-8px);transition:all 0.3s;}
+.svc-card:hover .svc-arrow{opacity:1;transform:translateX(0);}
+
+/* BRIDGE SECTION */
+.bridge-section{background:var(--cream);position:relative;overflow:hidden;text-align:center;}
+.bridge-section .s-tag{justify-content:center;color:#ffffff;}
+.bridge-section .s-tag::before{display:none;}
+.bridge-section .s-title{text-align:center;margin:0 auto 20px;color:#ffffff;}
+.bridge-section .s-sub{margin:0 auto 60px;text-align:center;color:#ffffff;}
+.services-section .s-tag{color:#ffffff;}
+.steps-section .s-tag{color:#ffffff;}
+.bridge-visual{display:flex;align-items:center;justify-content:center;gap:0;max-width:780px;margin:0 auto;position:relative;}
+.continent-box{flex:1;padding:36px 24px;border:1px solid rgba(0,125,101,0.16);position:relative;background:var(--surface);}
+.continent-box h4{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;color:var(--emerald-deep);}
+.continent-box .flag-big{font-size:48px;display:block;margin-bottom:16px;}
+.continent-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.ctag{font-size:10px;letter-spacing:0.5px;padding:4px 10px;border:1px solid rgba(0,125,101,0.18);color:var(--muted);}
+.bridge-mid{width:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;}
+.bridge-line{width:100%;height:1px;background:linear-gradient(90deg,rgba(182,133,27,0.3),var(--deep-gold),rgba(182,133,27,0.3));position:relative;}
+.bridge-dot{width:10px;height:10px;background:var(--deep-gold);border-radius:50%;position:absolute;top:50%;left:0;transform:translateY(-50%);animation:travelDot 3s ease-in-out infinite;}
+@keyframes travelDot{0%{left:0;opacity:0}20%{opacity:1}80%{opacity:1}100%{left:100%;opacity:0}}
+.bridge-label-mid{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--emerald-deep);margin-top:16px;}
+.bridge-label-mid2{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+/* STEPS */
+.steps-section{background:var(--cream);}
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:60px;position:relative;}
+.steps-grid::before{content:'';position:absolute;top:28px;left:10%;width:80%;height:1px;background:linear-gradient(90deg,transparent,var(--deep-gold),transparent);}
+.step-card{padding:24px 16px;text-align:center;position:relative;}
+.step-circle{width:56px;height:56px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--emerald-deep);background:#ffffff;position:relative;z-index:1;transition:all 0.4s;}
+.step-card:hover .step-circle{background:var(--deep-gold);color:var(--cream);}
+.step-card h4{font-size:13px;font-weight:500;margin-bottom:8px;color:var(--emerald-deep);}
+.step-card p{font-size:11px;font-weight:300;color:var(--muted);line-height:1.6;}
+
+/* WHO WE SERVE */
+.audience-section{background:var(--cream);}
+.audience-section .s-tag{color:#ffffff;}
+.audience-section .s-title{color:#ffffff;}
+.audience-section .s-sub{color:#ffffff;}
+.aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:60px;background:rgba(0,125,101,0.06);}
+.aud-card{background:var(--surface);padding:48px 40px;position:relative;overflow:hidden;transition:background 0.4s,transform 0.4s;cursor:pointer;border:1px solid rgba(0,125,101,0.1);}
+.aud-card:hover{background:var(--deep-gold);transform:translateY(-4px);}
+.aud-big-num{font-family:'Playfair Display',serif;font-size:100px;font-weight:700;color:#ffffff;position:absolute;top:-10px;right:20px;line-height:1;pointer-events:none;transition:color 0.4s;}
+.aud-card:hover .aud-big-num{color:#ffffff;}
+.aud-icon{font-size:32px;margin-bottom:20px;}
+.aud-card h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:12px;color:#ffffff;}
+.aud-card p{font-size:13px;font-weight:300;color:#ffffff;line-height:1.7;max-width:300px;}
+.aud-tag{display:inline-flex;margin-top:20px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#ffffff;gap:8px;align-items:center;}
+.aud-tag::after{content:'→';}
+
+/* CTA */
+.cta-section{background:var(--cream);text-align:center;padding:120px 60px;}
+.cta-section .s-title{font-size:60px;margin-bottom:20px;color:#ffffff;}
+.cta-section .s-tag{color:#ffffff;}
+.cta-big-sub{font-size:16px;font-weight:300;color:#ffffff;line-height:1.8;max-width:520px;margin:0 auto 52px;}
+.cta-btns{display:flex;gap:16px;justify-content:center;}
+.cta-section .btn-outline{background:#ffffff;color:#0f2922;border:1px solid #ffffff;}
+.cta-section .btn-outline:hover{background:rgba(255,255,255,0.9);color:#0f2922;}
+.cta-line{width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--deep-gold),transparent);margin:0 auto 40px;}
+
+/* FOOTER */
+footer{background:#000;border-top:1px solid rgba(0,125,101,0.12);padding:60px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:16px;display:block;color:#fff;}
+.footer-logo span{color:#fff;}
+.footer-desc{font-size:13px;font-weight:300;color:#fff;line-height:1.8;margin-bottom:24px;}
+.footer-contact p{font-size:12px;color:#fff;line-height:2;}
+.footer-col h5{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:20px;}
+.footer-col a{display:block;font-size:13px;font-weight:300;color:#fff;text-decoration:none;margin-bottom:10px;transition:color 0.3s;}
+.footer-col a:hover{color:#ccc;}
+.footer-bottom{border-top:1px solid rgba(0,125,101,0.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{font-size:11px;color:#fff;letter-spacing:0.5px;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+
+
+/* ── MOBILE RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:16px 24px;}
+  .nav-links,.nav-cta{display:none;}
+  .nav-hamburger{display:flex;}
+  .hero{padding:80px 24px 60px !important;}
+  .hero-h1{font-size:40px !important;}
+  .hero-sub{font-size:14px !important;}
+  .hero-btns{flex-direction:column;align-items:center;}
+  .hero-btns button,.hero-btns a{width:100%;max-width:280px;}
+  .globe-wrap{display:none;}
+  .impact-section{padding:64px 24px;}
+  .impact-grid{grid-template-columns:1fr !important;}
+  .partners-bar{flex-direction:column;align-items:flex-start;}
+  .stats-band{padding:40px 24px;grid-template-columns:1fr 1fr;}
+  .stat-item:nth-child(2)::after,.stat-item:nth-child(3)::after{display:none;}
+  .stat-num{font-size:36px;}
+  section{padding:64px 24px !important;}
+  .s-title{font-size:32px !important;}
+  .services-header{grid-template-columns:1fr !important;gap:16px;margin-bottom:32px;}
+  .services-grid{grid-template-columns:1fr 1fr !important;}
+  .bridge-visual{flex-direction:column;}
+  .bridge-mid{width:100%;flex-direction:row;padding:12px 0;gap:8px;}
+  .bridge-line{flex:1;}
+  .steps-grid{grid-template-columns:1fr 1fr !important;}
+  .steps-grid::before{display:none;}
+  .aud-grid{grid-template-columns:1fr !important;}
+  .cta-section{padding:80px 24px !important;}
+  .cta-section .s-title{font-size:36px !important;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .cta-btns button,.cta-btns a{width:100%;max-width:300px;text-align:center;}
+  footer{padding:48px 24px !important;}
+  .footer-top{grid-template-columns:1fr !important;gap:32px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .wa-tooltip{display:none;}
+}
+@media(max-width:480px){
+  .services-grid{grid-template-columns:1fr !important;}
+  .steps-grid{grid-template-columns:1fr !important;}
+  .hero-h1{font-size:32px !important;}
+}
+
+/* GOLDEN LINE DECOR */
+.line-decor{width:60px;height:1px;background:var(--emerald);margin-bottom:32px;opacity:0.5;}
+</style>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="logo-nav">
+    <img src="images/logo.webp" alt="Kepic International logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="relocate.html">Relocate</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Free Consultation</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+
+<!-- MOBILE DRAWER -->
+<nav class="nav-mobile-drawer" id="mobile-drawer">
+  <li><a href="about.html">About</a></li>
+  <li><a href="services.html">Services</a></li>
+  <li><a href="relocate.html">Relocate to Germany</a></li>
+  <li><a href="events.html">Events</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <a href="contact.html" class="nav-cta-mobile">Book Free Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+
+  <svg class="globe-wrap" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="180" stroke="#b6851b" stroke-width="0.5"/>
+    <ellipse cx="200" cy="200" rx="90" ry="180" stroke="#b6851b" stroke-width="0.5"/>
+    <ellipse cx="200" cy="200" rx="140" ry="180" stroke="#b6851b" stroke-width="0.3"/>
+    <ellipse cx="200" cy="200" rx="180" ry="60" stroke="#b6851b" stroke-width="0.5"/>
+    <ellipse cx="200" cy="200" rx="180" ry="100" stroke="#b6851b" stroke-width="0.3"/>
+    <ellipse cx="200" cy="200" rx="180" ry="130" stroke="#b6851b" stroke-width="0.3"/>
+    <line x1="20" y1="200" x2="380" y2="200" stroke="#b6851b" stroke-width="0.5"/>
+    <line x1="200" y1="20" x2="200" y2="380" stroke="#b6851b" stroke-width="0.5"/>
+  </svg>
+
+  <div class="hero-carousel">
+    <img src="images/image 1.jpeg" alt="Hero image one" class="carousel-img active">
+    <img src="images/image two.jpeg" alt="Hero image two" class="carousel-img">
+    <img src="images/image 3.jpeg" alt="Hero image three" class="carousel-img">
+    <img src="images/image 4.jpeg" alt="Hero image four" class="carousel-img">
+    <img src="images/image 5.jpeg" alt="Hero image five" class="carousel-img">
+    <img src="images/image 6.jpeg" alt="Hero image six" class="carousel-img">
+    <img src="images/image 7.jpeg" alt="Hero image seven" class="carousel-img">
+    <img src="images/image 8.jpeg" alt="Hero image eight" class="carousel-img">
+  </div>
+
+  <div class="hero-content" data-parallax-speed="0.06">
+    <div class="hero-eyebrow">Africa · Germany · Europe</div>
+    <h1 class="hero-h1">Where <em>Africa</em> meets<br>Europe's opportunity</h1>
+    <p class="hero-sub">The one-stop business center bridging African companies, skilled talent, and diaspora investors to the German and European market.</p>
+    <div class="hero-btns">
+      <a href="services.html" class="btn-gold">Explore Services</a>
+      <a href="relocate.html" class="btn-green">Relocate to Germany</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact-section" data-parallax-speed="-0.04">
+  <div class="impact-grid">
+    <div class="impact-card reveal">
+      <div class="s-tag">Vision</div>
+      <h3>Be the company of choice for Africa–Europe collaboration.</h3>
+      <p>We are the one-stop business center for African and European organisations seeking sustainable, win-win partnerships in trade, talent and investment.</p>
+    </div>
+    <div class="impact-card reveal reveal-delay-1">
+      <div class="s-tag">Mission</div>
+      <h3>Create a transparent, effective linking center for market entry.</h3>
+      <p>We simplify cross-border business with practical support, strategic representation and intercultural guidance for German employers, African companies and diaspora investors.</p>
+    </div>
+    <div class="impact-card highlight reveal reveal-delay-2">
+      <div class="s-tag">Our commitment</div>
+      <h3>Trusted guidance at every stage of your journey.</h3>
+      <p>From due diligence and delegation planning to labour placement and diaspora investment, we deliver clarity, confidence and continuity.</p>
+    </div>
+  </div>
+  <div class="partners-bar reveal reveal-delay-3">
+    <span>Trusted by partners across Europe and Africa</span>
+    <div class="partner-logos">
+      <img src="images/Group+Prettl-1920w.jpg" alt="Prettl Group logo">
+      <img src="images/widu.png" alt="Widu logo">
+      <span>Agri Sector</span>
+      <span>Renewables</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band" data-parallax-speed="0.03">
+  <div class="stat-item reveal">
+    <span class="stat-num" data-target="10">0</span>
+    <span class="stat-label">Years of expertise</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <span class="stat-num" data-target="50">0</span>
+    <span class="stat-label">Companies served</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <span class="stat-num" data-target="3">0</span>
+    <span class="stat-label">Active continents</span>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <span class="stat-num" data-target="100">0</span>
+    <span class="stat-label">Successful placements</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" data-parallax-speed="0.02">
+  <div class="services-header">
+    <div>
+      <div class="s-tag reveal">What we offer</div>
+      <div class="s-title reveal">Four pillars of<br>our work</div>
+    </div>
+    <p class="s-sub reveal">From strategic business representation to diaspora investment, we make Africa–Europe collaboration seamless, transparent, and effective.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-num">01</div>
+      <h3>Business Representation</h3>
+      <p>Due diligence, strategic representation, intercultural negotiation, and trust-building between African and European partners.</p>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc-card reveal reveal-delay-1">
+      <div class="svc-num">02</div>
+      <h3>Delegation Trips</h3>
+      <p>We plan and accompany your European business trips, equipping your team with intercultural competence for German markets.</p>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc-card reveal reveal-delay-2">
+      <div class="svc-num">03</div>
+      <h3>Labour Market & Placement</h3>
+      <p>Matching African skilled professionals with German employers seeking motivated international talent.</p>
+      <span class="svc-arrow">→</span>
+    </div>
+    <div class="svc-card reveal reveal-delay-3">
+      <div class="svc-num">04</div>
+      <h3>Diaspora Investment</h3>
+      <p>Linking the African diaspora to investment opportunities — a win-win ecosystem for migrants, investors, and home communities.</p>
+      <span class="svc-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE -->
+<section class="bridge-section" data-parallax-speed="-0.02">
+  <div class="s-tag reveal">Our connection</div>
+  <div class="s-title reveal">The Africa–Europe bridge</div>
+  <p class="s-sub reveal">We don't just make introductions — we walk the bridge with you.</p>
+
+  <div class="bridge-visual reveal">
+    <div class="continent-box">
+      <span class="flag-big">🌍</span>
+      <h4>Africa</h4>
+      <p style="font-size:13px;color:var(--muted);font-weight:300;">Companies, talent & diaspora ready for the global stage</p>
+      <div class="continent-tags">
+        <span class="ctag">Kenya</span><span class="ctag">Ghana</span><span class="ctag">Nigeria</span>
+        <span class="ctag">South Africa</span><span class="ctag">Cameroon</span>
+      </div>
+    </div>
+    <div class="bridge-mid">
+      <div class="bridge-line"><div class="bridge-dot"></div></div>
+      <div class="bridge-label-mid">Kepic</div>
+      <div class="bridge-label-mid2">International</div>
+    </div>
+    <div class="continent-box">
+      <img class="flag-big" src="images/german flag.jpg" alt="German flag">
+      <h4>Germany & EU</h4>
+      <p style="font-size:13px;color:var(--muted);font-weight:300;">Employers, markets & investors driving Europe's growth</p>
+      <div class="continent-tags">
+        <span class="ctag">Healthcare</span><span class="ctag">IT sector</span>
+        <span class="ctag">Manufacturing</span><span class="ctag">Agri</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section" data-parallax-speed="0.025">
+  <div class="s-tag reveal">Relocating to Germany</div>
+  <div class="s-title reveal">5 steps to your<br>new chapter</div>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-circle">1</div>
+      <h4>Free consultation</h4>
+      <p>Book a short session — tell us your goals</p>
+    </div>
+    <div class="step-card reveal reveal-delay-1">
+      <div class="step-circle">2</div>
+      <h4>Case evaluation</h4>
+      <p>We assess your profile and ideal path</p>
+    </div>
+    <div class="step-card reveal reveal-delay-2">
+      <div class="step-circle">3</div>
+      <h4>Sign MOU / NDA</h4>
+      <p>A transparent cooperation framework</p>
+    </div>
+    <div class="step-card reveal reveal-delay-3">
+      <div class="step-circle">4</div>
+      <h4>Onboarding</h4>
+      <p>Your journey to Germany begins</p>
+    </div>
+    <div class="step-card reveal reveal-delay-4">
+      <div class="step-circle">5</div>
+      <h4>Arrival & support</h4>
+      <p>You land — we stay with you</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="audience-section" data-parallax-speed="-0.02">
+  <div class="s-tag reveal">Who we serve</div>
+  <div class="s-title reveal">Built for the<br>bold & the ambitious</div>
+  <div class="aud-grid">
+    <div class="aud-card reveal">
+      <div class="aud-big-num">01</div>
+      <div class="aud-icon">🏛️</div>
+      <h3>Government &amp; Institutions</h3>
+      <p>Public and private sector organisations building lasting Africa–Europe partnerships and trade corridors.</p>
+      <span class="aud-tag">Learn more</span>
+    </div>
+    <div class="aud-card reveal reveal-delay-1">
+      <div class="aud-big-num">02</div>
+      <div class="aud-icon">🏥</div>
+      <h3>German Employers</h3>
+      <p>Healthcare, IT, and manufacturing companies seeking motivated, qualified international professionals.</p>
+      <span class="aud-tag">Learn more</span>
+    </div>
+    <div class="aud-card reveal reveal-delay-2">
+      <div class="aud-big-num">03</div>
+      <div class="aud-icon">🤝</div>
+      <h3>Trading Companies</h3>
+      <p>African and European traders expanding reach, finding new markets, and building cross-continental supply chains.</p>
+      <span class="aud-tag">Learn more</span>
+    </div>
+    <div class="aud-card reveal reveal-delay-3">
+      <div class="aud-big-num">04</div>
+      <div class="aud-icon">🌱</div>
+      <h3>Diaspora Investors</h3>
+      <p>African diaspora members channeling their resources into transformative investments at home and across Europe.</p>
+      <span class="aud-tag">Learn more</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-line"></div>
+  <div class="s-tag" style="justify-content:center;"><span style="margin:0;">Ready to begin?</span></div>
+  <div class="s-title reveal">Let's build your<br><em style="color:#ffffff;font-style:italic;">bridge together</em></div>
+  <p class="cta-big-sub reveal">Book a free consultation — no commitment, no pressure. Just a conversation about your goals and how we can help.</p>
+  <div class="cta-btns reveal">
+    <a href="contact.html" class="btn-gold">Book Free Consultation</a>
+    <a href="services.html" class="btn-outline">View All Services</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">Kepic <span>International</span></span>
+      <p class="footer-desc">Your one-stop Africa–Europe business center. We bridge continents with expertise, integrity, and heart.</p>
+      <div class="footer-contact">
+        <p>📍 Am Waldrand 7, 74867 Neunkirchen, Germany</p>
+        <p>📞 +49 6262 9264423</p>
+        <p>✉️ info@kepic.de</p>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="services.html#representation">Business Representation</a>
+      <a href="services.html#delegation">Delegation Trips</a>
+      <a href="services.html#labour">Labour Placement</a>
+      <a href="services.html#diaspora">Diaspora Investment</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="about.html">About Us</a>
+      <a href="events.html">Events</a>
+      <a href="about.html#partners">Partners</a>
+      <a href="impressum.html">Impressum</a>
+    </div>
+    <div class="footer-col">
+      <h5>Get Started</h5>
+      <a href="relocate.html">Relocate to Germany</a>
+      <a href="services.html">EU Market Entry</a>
+      <a href="services.html#diaspora">Diaspora Corner</a>
+      <a href="contact.html">Free Consultation</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Kepic Commercial Germany. All rights reserved.</p>
+    <p>Germany · Africa · Europe</p>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('button,a,.svc-card,.aud-card,.step-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='56px';ring.style.height='56px';ring.style.opacity='0.3';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';ring.style.width='36px';ring.style.height='36px';ring.style.opacity='0.6';});
+});
+
+// NAVBAR SCROLL + PARALLAX
+const globe=document.querySelector('.globe-wrap');
+const heroContent=document.querySelector('.hero-content');
+const parallaxItems=document.querySelectorAll('[data-parallax-speed]');
+const heroCarousel=document.querySelector('.hero-carousel');
+const hero=document.querySelector('.hero');
+
+function updateParallax(){
+  const scrollY=window.scrollY;
+  parallaxItems.forEach(item=>{
+    const speed=parseFloat(item.dataset.parallaxSpeed)||0;
+    item.style.transform = `translateY(${scrollY * speed}px)`;
+  });
+}
+
+window.addEventListener('scroll',()=>{
+  const scrollY=window.scrollY;
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>60);
+  if(globe){
+    globe.style.top = `calc(50% + ${scrollY * 0.12}px)`;
+  }
+  if(canvas){
+    canvas.style.transform = `translateY(${scrollY * 0.015}px)`;
+  }
+  updateParallax();
+  const targetParticles = Math.min(200, 80 + Math.floor(scrollY / 25));
+  while(particles.length < targetParticles){
+    particles.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height,
+      r:Math.random()*1.5+0.3,
+      vx:(Math.random()-0.5)*0.3,
+      vy:(Math.random()-0.5)*0.3,
+      a:Math.random()*0.5+0.1
+    });
+  }
+});
+
+// PARTICLE CANVAS
+const canvas=document.getElementById('hero-canvas');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+const particles=[];
+for(let i=0;i<100;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.8+0.4,
+    vx:(Math.random()-0.5)*0.35,
+    vy:(Math.random()-0.5)*0.35,
+    a:Math.random()*0.45+0.25
+  });
+}
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;
+    if(p.y<0)p.y=canvas.height;if(p.y>canvas.height)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.shadowColor='rgba(182,133,27,0.2)';ctx.shadowBlur=8;
+    ctx.fillStyle=`rgba(182,133,27,${p.a})`;ctx.fill();
+    ctx.shadowBlur=0;
+    // connect nearby particles
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[j].x-p.x,dy=particles[j].y-p.y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<100){
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.strokeStyle=`rgba(182,133,27,${0.08*(1-dist/100)})`;ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+updateParallax();
+
+if(hero){
+  hero.addEventListener('mousemove',e=>{
+    const rect=hero.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width-0.5;
+    const y=(e.clientY-rect.top)/rect.height-0.5;
+    if(heroCarousel) heroCarousel.style.transform = `translate(${x*10}px, ${y*10}px)`;
+  });
+  hero.addEventListener('mouseleave',()=>{
+    if(heroCarousel) heroCarousel.style.transform = 'translate(0,0)';
+  });
+}
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// COUNT UP ANIMATION
+const statNums=document.querySelectorAll('.stat-num[data-target]');
+const countObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=+el.dataset.target;
+      const suffix=target>=100?'+':'+';
+      let current=0;
+      const step=target/60;
+      const timer=setInterval(()=>{
+        current+=step;
+        if(current>=target){current=target;clearInterval(timer);}
+        el.textContent=Math.floor(current)+suffix;
+      },16);
+      countObserver.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+statNums.forEach(el=>countObserver.observe(el));
+
+// HERO CAROUSEL
+const carouselImages = document.querySelectorAll('.carousel-img');
+let currentImageIndex = 0;
+
+function showNextImage() {
+  carouselImages[currentImageIndex].classList.remove('active');
+  currentImageIndex = (currentImageIndex + 1) % carouselImages.length;
+  carouselImages[currentImageIndex].classList.add('active');
+}
+
+// Start carousel
+setInterval(showNextImage, 3500); // 3.5 seconds for smooth institutional feel
+</script>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/491726339225" target="_blank" rel="noopener" title="Chat on WhatsApp">
+  <span class="wa-tooltip">Chat with us</span>
+  <div class="wa-bubble">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </div>
+</a>
+
+<script src="shared.js"></script>
+</body>
+</html>

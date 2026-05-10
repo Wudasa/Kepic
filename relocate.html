@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relocate to Germany — Kepic International</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ── INTRO SPLIT ── */
+.intro-split{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.intro-left{padding:80px 60px;border-right:1px solid rgba(0,125,101,0.1);}
+.intro-right{padding:80px 60px;background:var(--surface);}
+.big-stat{display:flex;gap:40px;margin-top:32px;flex-wrap:wrap;}
+.big-stat-item .num{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--emerald-deep);}
+.big-stat-item .lbl{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+.eligibility-list{display:flex;flex-direction:column;gap:14px;margin-top:24px;}
+.elig-item{display:flex;align-items:flex-start;gap:14px;padding:16px;border:1px solid rgba(0,125,101,0.1);background:var(--cream);border-radius:12px;}
+.elig-icon{font-size:24px;flex-shrink:0;}
+.elig-item h4{font-size:14px;font-weight:500;margin-bottom:4px;color:var(--emerald-deep);}
+.elig-item p{font-size:12px;font-weight:300;color:var(--muted);line-height:1.6;}
+
+/* ── STEPS ── */
+.steps-detail-section{background:var(--surface);padding:100px 60px;}
+.steps-detail{display:flex;flex-direction:column;gap:2px;margin-top:56px;}
+.step-detail-card{background:var(--cream);border:1px solid rgba(0,125,101,0.08);border-radius:16px;padding:32px 36px;display:grid;grid-template-columns:72px 1fr auto;gap:28px;align-items:start;transition:transform 0.35s,box-shadow 0.35s;}
+.step-detail-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.07);}
+.sdc-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:rgba(0,125,101,0.12);line-height:1;transition:color 0.3s;}
+.step-detail-card:hover .sdc-num{color:rgba(0,125,101,0.25);}
+.sdc-content h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:10px;color:var(--emerald-deep);}
+.sdc-content p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.8;max-width:520px;}
+.sdc-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--emerald);padding:6px 14px;border:1px solid rgba(0,125,101,0.2);border-radius:999px;white-space:nowrap;align-self:flex-start;}
+
+/* ── REQUIREMENTS ── */
+.requirements-section{background:var(--cream);padding:100px 60px;}
+.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;}
+.req-category{border:1px solid rgba(0,125,101,0.1);border-radius:16px;padding:32px;}
+.req-category h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(0,125,101,0.1);color:var(--emerald-deep);}
+.req-list{display:flex;flex-direction:column;gap:10px;}
+.req-item{font-size:13px;font-weight:300;color:var(--muted);display:flex;align-items:flex-start;gap:10px;line-height:1.6;}
+.req-item::before{content:'○';color:var(--emerald);font-size:10px;margin-top:4px;flex-shrink:0;}
+
+/* ── CAROUSEL ── */
+.reloc-carousel-section{background:var(--surface);padding:80px 60px;}
+
+/* ── FAQ ── */
+.faq-section{background:var(--cream);padding:100px 60px;}
+.faq-list{margin-top:56px;display:flex;flex-direction:column;gap:12px;max-width:800px;}
+.faq-item{border:1px solid rgba(0,125,101,0.1);border-radius:12px;overflow:hidden;}
+.faq-q{padding:18px 24px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background 0.3s;font-size:15px;font-weight:400;color:var(--emerald-deep);}
+.faq-q:hover{background:var(--surface);}
+.faq-q .faq-icon{font-size:20px;color:var(--emerald);transition:transform 0.3s;flex-shrink:0;margin-left:16px;}
+.faq-q.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.faq-a.open{max-height:200px;padding:0 24px 20px;}
+.faq-a p{font-size:13px;font-weight:300;color:var(--muted);line-height:1.8;}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .intro-split{grid-template-columns:1fr;}
+  .intro-left,.intro-right{padding:56px 24px;border-right:none;border-bottom:1px solid rgba(0,125,101,0.1);}
+  .steps-detail-section{padding:64px 24px;}
+  .step-detail-card{grid-template-columns:1fr;gap:12px;}
+  .sdc-num{font-size:36px;}
+  .sdc-tag{align-self:auto;}
+  .requirements-section{padding:64px 24px;}
+  .req-grid{grid-template-columns:1fr;}
+  .reloc-carousel-section{padding:64px 24px;}
+  .faq-section{padding:64px 24px;}
+  .faq-q{font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<a class="wa-float" href="https://wa.me/491726339225" target="_blank" rel="noopener">
+  <span class="wa-tooltip">Chat with us</span>
+  <div class="wa-bubble"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+</a>
+
+<nav id="navbar" class="scrolled">
+  <a href="index.html" class="logo-nav">
+    <img src="images/logo.webp" alt="Kepic International logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="relocate.html" class="active">Relocate</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Free Consultation</a>
+  <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<nav class="nav-mobile-drawer" id="mobile-drawer">
+  <li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="relocate.html">Relocate to Germany</a></li><li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li>
+  <a href="contact.html" class="nav-cta-mobile">Book Free Consultation</a>
+</nav>
+
+<div class="page-hero">
+  <canvas id="hero-canvas"></canvas>
+  <svg class="globe-wrap" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="180" stroke="#b6851b" stroke-width="0.5"/>
+    <ellipse cx="200" cy="200" rx="90" ry="180" stroke="#b6851b" stroke-width="0.5"/>
+    <ellipse cx="200" cy="200" rx="140" ry="180" stroke="#b6851b" stroke-width="0.3"/>
+    <ellipse cx="200" cy="200" rx="180" ry="60" stroke="#b6851b" stroke-width="0.5"/>
+    <ellipse cx="200" cy="200" rx="180" ry="100" stroke="#b6851b" stroke-width="0.3"/>
+    <ellipse cx="200" cy="200" rx="180" ry="130" stroke="#b6851b" stroke-width="0.3"/>
+    <line x1="20" y1="200" x2="380" y2="200" stroke="#b6851b" stroke-width="0.5"/>
+    <line x1="200" y1="20" x2="200" y2="380" stroke="#b6851b" stroke-width="0.5"/>
+  </svg>
+  <div class="page-hero-eyebrow">Your new chapter</div>
+  <h1>Relocate to <em>Germany</em><br>with confidence</h1>
+  <p>We guide African professionals through every step of relocating to Germany — transparently, professionally, and with a team that truly cares.</p>
+  <div class="page-hero-deco">Germany</div>
+</div>
+
+<!-- INTRO SPLIT -->
+<div class="intro-split">
+  <div class="intro-left reveal">
+    <div class="s-tag">Why Germany?</div>
+    <div class="s-title" style="font-size:36px;">Europe's strongest economy is calling</div>
+    <p style="font-size:14px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:14px;">Germany is Europe's largest economy and one of the world's leading destinations for skilled workers — with genuine long-term career prospects in healthcare, IT, engineering, and manufacturing.</p>
+    <p style="font-size:14px;font-weight:300;color:var(--muted);line-height:1.9;">With the right guidance, the path to Germany is clear, legal, and full of opportunity. That's where Kepic comes in.</p>
+    <div class="big-stat">
+      <div class="big-stat-item"><div class="num">400K+</div><div class="lbl">Skilled workers needed yearly</div></div>
+      <div class="big-stat-item"><div class="num">€3,500</div><div class="lbl">Avg. monthly starting salary</div></div>
+    </div>
+  </div>
+  <div class="intro-right reveal reveal-delay-1">
+    <div class="s-tag">Who can apply?</div>
+    <p style="font-size:13px;color:var(--muted);font-weight:300;margin-bottom:4px;">You may be eligible if you are:</p>
+    <div class="eligibility-list">
+      <div class="elig-item"><div class="elig-icon">🎓</div><div><h4>Qualified Professionals</h4><p>Nurses, engineers, IT specialists, and tradespeople with relevant qualifications.</p></div></div>
+      <div class="elig-item"><div class="elig-icon">🏥</div><div><h4>Healthcare Workers</h4><p>Doctors, nurses, and care workers — Germany has urgent, critical demand.</p></div></div>
+      <div class="elig-item"><div class="elig-icon">💻</div><div><h4>IT & Tech Professionals</h4><p>Software developers, data analysts, and tech specialists.</p></div></div>
+      <div class="elig-item"><div class="elig-icon">🔧</div><div><h4>Skilled Tradespeople</h4><p>Electricians, mechanics, construction, and other skilled craftspeople.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STEPS DETAILED -->
+<section class="steps-detail-section">
+  <div class="s-tag reveal">The process</div>
+  <div class="s-title reveal">Your 5-step journey<br>to Germany</div>
+  <div class="steps-detail">
+    <div class="step-detail-card reveal"><div class="sdc-num">01</div><div class="sdc-content"><h3>Free Consultation</h3><p>Book a no-obligation session. We'll listen to your goals, assess your background, and give you an honest picture of your options. No pressure, no commitments — just clarity.</p></div><div class="sdc-tag">Start here</div></div>
+    <div class="step-detail-card reveal"><div class="sdc-num">02</div><div class="sdc-content"><h3>Profile Evaluation & Case Assessment</h3><p>We evaluate your qualifications, language level, and work experience, identifying the best legal pathway — whether the Skilled Immigration Act, Job Seeker Visa, or Recognition pathway.</p></div><div class="sdc-tag">1–2 weeks</div></div>
+    <div class="step-detail-card reveal"><div class="sdc-num">03</div><div class="sdc-content"><h3>Sign MOU / NDA & Formalise Cooperation</h3><p>We formalise our partnership through a clear Memorandum of Understanding. This protects you and ensures both parties understand their responsibilities. Full transparency is our promise.</p></div><div class="sdc-tag">Week 2–3</div></div>
+    <div class="step-detail-card reveal"><div class="sdc-num">04</div><div class="sdc-content"><h3>Onboarding — Documents, Language & Employer Matching</h3><p>We guide you through document preparation, qualification recognition, and German language preparation. Simultaneously we match you with vetted German employers seeking your profile.</p></div><div class="sdc-tag">1–4 months</div></div>
+    <div class="step-detail-card reveal"><div class="sdc-num">05</div><div class="sdc-content"><h3>Arrival & Integration Support</h3><p>When you land in Germany, we're still with you — helping with registration, connecting you to our diaspora community network, and supporting your first weeks. You are never alone.</p></div><div class="sdc-tag">Ongoing</div></div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="requirements-section">
+  <div class="s-tag reveal">What you need</div>
+  <div class="s-title reveal">General requirements for<br>Germany relocation</div>
+  <div class="req-grid">
+    <div class="req-category reveal"><h3>Professional Requirements</h3><div class="req-list"><div class="req-item">Recognised professional qualification (degree or vocational)</div><div class="req-item">Minimum 2 years relevant work experience</div><div class="req-item">Proof of employment or job offer in Germany (most pathways)</div><div class="req-item">Willingness to have qualifications formally recognised</div></div></div>
+    <div class="req-category reveal reveal-delay-1"><h3>Language Requirements</h3><div class="req-list"><div class="req-item">German: minimum B1 level (B2–C1 for healthcare roles)</div><div class="req-item">English proficiency helpful but not always required</div><div class="req-item">Language course support can be arranged through our programme</div><div class="req-item">Employer-sponsored language training available for some roles</div></div></div>
+    <div class="req-category reveal"><h3>Personal Documents</h3><div class="req-list"><div class="req-item">Valid international passport (min. 18 months validity)</div><div class="req-item">Certified copies of educational certificates</div><div class="req-item">Criminal background check (apostilled)</div><div class="req-item">Birth certificate (certified translation)</div><div class="req-item">CV in German or English format</div></div></div>
+    <div class="req-category reveal reveal-delay-1"><h3>Health & Insurance</h3><div class="req-list"><div class="req-item">Medical fitness certificate</div><div class="req-item">Proof of health insurance (arranged once in Germany)</div><div class="req-item">Vaccination records as required</div><div class="req-item">We help you navigate German health insurance registration</div></div></div>
+  </div>
+</section>
+
+<!-- RELOCATION CAROUSEL -->
+<section class="reloc-carousel-section">
+  <div class="s-tag reveal">Life in Germany</div>
+  <div class="s-title reveal">What awaits you</div>
+  <p class="s-sub reveal" style="margin-bottom:36px;">Real stories and moments from people we've helped settle in Germany.</p>
+  <!-- ============================================================
+       RELOCATION CAROUSEL — replace placeholders with arrival photos,
+       Germany city/workplace shots, or community integration moments
+       ============================================================ -->
+  <div class="carousel-wrap reveal">
+    <div class="carousel-inner">
+      <div class="carousel-slide"><div class="carousel-placeholder"><div class="cp-icon">📸</div><div class="cp-text">Relocation Gallery — Slide 1</div><div class="cp-hint">Arrival or first-day-at-work photo</div></div><div class="slide-caption">New Beginnings — Healthcare Professional, Munich</div></div>
+      <div class="carousel-slide"><div class="carousel-placeholder"><div class="cp-icon">📸</div><div class="cp-text">Relocation Gallery — Slide 2</div><div class="cp-hint">Germany city or workplace photo</div></div><div class="slide-caption">IT Professional — First Day at Work, Berlin</div></div>
+      <div class="carousel-slide"><div class="carousel-placeholder"><div class="cp-icon">📸</div><div class="cp-text">Relocation Gallery — Slide 3</div><div class="cp-hint">Community or diaspora integration event</div></div><div class="slide-caption">Diaspora Community Welcome Event — Frankfurt</div></div>
+    </div>
+    <button class="carousel-btn prev">&#8592;</button>
+    <button class="carousel-btn next">&#8594;</button>
+    <div class="carousel-dots"><div class="carousel-dot active"></div><div class="carousel-dot"></div><div class="carousel-dot"></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="s-tag reveal">Common questions</div>
+  <div class="s-title reveal">Frequently asked<br>questions</div>
+  <div class="faq-list reveal">
+    <div class="faq-item"><div class="faq-q" onclick="">How long does the relocation process take? <span class="faq-icon">+</span></div><div class="faq-a"><p>On average 4–12 months from first consultation to arrival, depending on your qualification recognition and pathway. We give you a personalised timeline after your case evaluation.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Do I need to speak German before I apply? <span class="faq-icon">+</span></div><div class="faq-a"><p>Not necessarily at the start — but German language skills are required for most visas and jobs. We guide you on the right level for your role and can recommend language courses.</p></div></div>
+    <div class="faq-item"><div class="faq-q">What does Kepic charge for its services? <span class="faq-icon">+</span></div><div class="faq-a"><p>Our initial consultation is completely free. Full service package fees are discussed transparently after your case evaluation — no hidden costs, ever.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Can I bring my family to Germany? <span class="faq-icon">+</span></div><div class="faq-a"><p>Yes, in most cases. Family reunification is possible under German immigration law once you are established. We advise on family visa pathways as part of your relocation planning.</p></div></div>
+    <div class="faq-item"><div class="faq-q">Which African countries do you work with? <span class="faq-icon">+</span></div><div class="faq-a"><p>We work with clients from across Africa — Kenya, Ghana, Nigeria, Cameroon, South Africa, Ethiopia, Uganda, and more. Contact us if your country is not listed; we assess each case individually.</p></div></div>
+    <div class="faq-item"><div class="faq-q">What support do I get after arriving in Germany? <span class="faq-icon">+</span></div><div class="faq-a"><p>We help with address registration (Anmeldung), connecting you to our diaspora community network, navigating health insurance, and practical challenges in your first weeks. You are not alone.</p></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-line"></div>
+  <div class="s-tag" style="justify-content:center;"><span style="margin:0;">Take the first step</span></div>
+  <div class="s-title reveal">Your journey starts<br><em style="color:var(--emerald);font-style:italic;">with one conversation</em></div>
+  <p class="cta-big-sub reveal">Book your free consultation today — it costs nothing and could change everything.</p>
+  <div class="cta-btns reveal">
+    <a href="contact.html" class="btn-gold">Book Free Consultation</a>
+    <a href="https://wa.me/491726339225" target="_blank" class="btn-outline">WhatsApp us now</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><a href="index.html" class="footer-logo">Kepic <span>International</span></a><p class="footer-desc">Your one-stop Africa–Europe business center.</p><div class="footer-contact"><p>📍 Am Waldrand 7, 74867 Neunkirchen, Germany</p><p>📞 +49 6262 9264423</p><p>✉️ info@kepic.de</p></div></div>
+    <div class="footer-col"><h5>Services</h5><a href="services.html#representation">Business Representation</a><a href="services.html#delegation">Delegation Trips</a><a href="services.html#labour">Labour Placement</a><a href="services.html#diaspora">Diaspora Investment</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="about.html">About Us</a><a href="events.html">Events</a><a href="about.html#partners">Partners</a><a href="impressum.html">Impressum</a></div>
+    <div class="footer-col"><h5>Get Started</h5><a href="relocate.html">Relocate to Germany</a><a href="contact.html">Free Consultation</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Kepic Commercial Germany. All rights reserved.</p><p>Germany · Africa · Europe</p></div>
+</footer>
+<script src="shared.js"></script>
+</body>
+</html>
